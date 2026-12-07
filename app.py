@@ -152,9 +152,9 @@ def escolher_opcao():
         elif opcao == 4:
             adicionar_avaliacao()
         elif opcao == 5:
-            exibir_cardapio_restaurante()
-        elif opcao == 6:
             adicionar_item_cardapio()
+        elif opcao == 6:
+            exibir_cardapio_restaurante()
         elif opcao == 7:
             finalizar_app()
         else:

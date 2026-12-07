@@ -13,7 +13,7 @@ class Restaurante:
         Restaurante.restaurantes.append(self)
 
     def alternar_estado(self):
-        self.ativo = False
+        self.ativo = not self.ativo
 
     def __str__(self):
         return f'{self.nome} | {self.categoria}'
@@ -22,7 +22,7 @@ class Restaurante:
     def buscar_por_nome(cls, nome):
         nome_busca = nome.strip().lower()
         for r in cls.restaurantes:
-            if r.categoria.lower() == nome_busca:
+            if r.nome.lower() == nome_busca:
                 return r
         return None
 
@@ -40,17 +40,19 @@ class Restaurante:
             print(f'{i.nome.ljust(22)} | {i.categoria.ljust(20)} | {str(i.media_avaliacao).ljust(10)} | {status}')
  
     def receber_avaliacao(self, cliente, nota):
-        if nota >= 1 or nota <= 5:
+        if nota >= 1 and nota <= 5:
             avaliacao = Avaliacao(cliente, nota)
             self.avaliacao.append(avaliacao)
+        else:
+            raise ValueError
  
     @property
     def media_avaliacao(self):
         if not self.avaliacao: 
             return 0.0
         soma_das_notas = sum(i.nota for i in self.avaliacao)
-        quantidade_de_notas = len(self.avaliacao)
-        return round(soma_das_notas, 1)
+        media = soma_das_notas / len(self.avaliacao)
+        return round(media, 1)
 
     def adicionar_no_cardapio(self, item):
         if isinstance(item, ItemCardapio):
@@ -59,7 +61,10 @@ class Restaurante:
     def exibir_cardapio(self):
         print(f'\nCardapio do restaurante {self.nome}\n')
 
-        for i, item in enumerate(self.avaliacao, start=1):
+        if not self.cardapio:
+            print("O cardápio está vazio.")
+        
+        for i, item in enumerate(self.cardapio, start=1):
             if hasattr(item, 'descricao'):
                 mensagem = f'{i}. Nome: {item.nome} | Preço: R${item.preco} | Descrição: {item.descricao}'
                 print(mensagem)
